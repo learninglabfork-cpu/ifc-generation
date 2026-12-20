@@ -1,0 +1,9 @@
+{
+  "stage": "developed",
+  "ifc_schema": "IFC4",
+  "project": {"name": "Riverside Office", "site_name": "Riverside Plot 7", "building_name": "Block A", "occupancy": "office"},
+  "location": {"latitude": 51.5072, "longitude": -0.1276, "elevation": 11.0},
+  "footprint": [[0, 0], [40, 0], [40, 18], [24, 18], [24, 30], [0, 30]],
+  "storeys": {"count": 6, "height": 3.6},
+  "envelope": {"wall_thickness": 0.35, "window_to_wall_ratio": 0.4, "wall_material": "Precast Concrete"}
+}

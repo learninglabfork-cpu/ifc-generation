@@ -1,0 +1,222 @@
+{
+  "$defs": {
+    "Envelope": {
+      "additionalProperties": false,
+      "description": "Envelope parameters. All have defaults: only override what you know.",
+      "properties": {
+        "wall_thickness": {
+          "default": 0.3,
+          "maximum": 1.5,
+          "minimum": 0.05,
+          "title": "Wall Thickness",
+          "type": "number"
+        },
+        "slab_thickness": {
+          "default": 0.25,
+          "maximum": 1.0,
+          "minimum": 0.1,
+          "title": "Slab Thickness",
+          "type": "number"
+        },
+        "window_to_wall_ratio": {
+          "default": 0.35,
+          "maximum": 0.8,
+          "minimum": 0.0,
+          "title": "Window To Wall Ratio",
+          "type": "number"
+        },
+        "window_width": {
+          "default": 1.5,
+          "maximum": 6.0,
+          "minimum": 0.4,
+          "title": "Window Width",
+          "type": "number"
+        },
+        "sill_height": {
+          "default": 0.9,
+          "maximum": 2.0,
+          "minimum": 0.0,
+          "title": "Sill Height",
+          "type": "number"
+        },
+        "wall_material": {
+          "default": "Concrete",
+          "title": "Wall Material",
+          "type": "string"
+        },
+        "slab_material": {
+          "default": "Concrete",
+          "title": "Slab Material",
+          "type": "string"
+        }
+      },
+      "title": "Envelope",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "description": "Optional geolocation written to IfcSite.",
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        },
+        "elevation": {
+          "default": 0.0,
+          "description": "Site reference elevation above sea level, metres",
+          "title": "Elevation",
+          "type": "number"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 255,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "site_name": {
+          "default": "Default Site",
+          "title": "Site Name",
+          "type": "string"
+        },
+        "building_name": {
+          "default": "Building A",
+          "title": "Building Name",
+          "type": "string"
+        },
+        "occupancy": {
+          "default": "office",
+          "description": "Free-text building use, written to Pset_BuildingCommon.OccupancyType",
+          "title": "Occupancy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Project",
+      "type": "object"
+    },
+    "Stage": {
+      "description": "Lifecycle stages supported by the generator (cumulative).",
+      "enum": [
+        "feasibility",
+        "concept",
+        "developed"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "Storeys": {
+      "additionalProperties": false,
+      "properties": {
+        "count": {
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "height": {
+          "description": "Floor-to-floor height, metres",
+          "maximum": 10.0,
+          "minimum": 2.4,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "count",
+        "height"
+      ],
+      "title": "Storeys",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The complete user input. Only ``project``, ``footprint`` and ``storeys`` are mandatory.",
+  "properties": {
+    "stage": {
+      "$ref": "#/$defs/Stage",
+      "default": "feasibility"
+    },
+    "ifc_schema": {
+      "default": "IFC4",
+      "pattern": "^(IFC4|IFC4X3)$",
+      "title": "Ifc Schema",
+      "type": "string"
+    },
+    "project": {
+      "$ref": "#/$defs/Project"
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Location"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "footprint": {
+      "description": "Outer building outline in plan, metres, as [x, y] vertices (closed implicitly)",
+      "items": {
+        "maxItems": 2,
+        "minItems": 2,
+        "prefixItems": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ],
+        "type": "array"
+      },
+      "minItems": 3,
+      "title": "Footprint",
+      "type": "array"
+    },
+    "storeys": {
+      "$ref": "#/$defs/Storeys"
+    },
+    "envelope": {
+      "$ref": "#/$defs/Envelope",
+      "default": {
+        "wall_thickness": 0.3,
+        "slab_thickness": 0.25,
+        "window_to_wall_ratio": 0.35,
+        "window_width": 1.5,
+        "sill_height": 0.9,
+        "wall_material": "Concrete",
+        "slab_material": "Concrete"
+      }
+    }
+  },
+  "required": [
+    "project",
+    "footprint",
+    "storeys"
+  ],
+  "title": "DesignBrief",
+  "type": "object"
+}

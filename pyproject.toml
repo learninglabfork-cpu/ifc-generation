@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ifcgen"
+version = "0.1.0"
+description = "Generate IFC deliverables directly from minimum design data, validated against per-stage IDS."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ifcopenshell>=0.8",
+    "pydantic>=2.5",
+    "shapely>=2.0",
+    "numpy",
+    # ifctester also pulls in odfpy (only used for .ods reports); see README if it fails to build.
+    "ifctester>=0.8",
+    "xmlschema",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ifcgen = "ifcgen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
