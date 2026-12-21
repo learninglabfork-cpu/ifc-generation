@@ -1,0 +1,6 @@
+{
+  "project": {"name": "Riverside Office", "occupancy": "office"},
+  "requirements": {"gfa_min": 4000, "gfa_max": 4500, "max_height": 20, "wwr_min": 0.30, "wwr_max": 0.45},
+  "footprint": [[0, 0], [40, 0], [40, 18], [0, 18]],
+  "storeys": {"count": 6, "height": 3.6}
+}

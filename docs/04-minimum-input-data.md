@@ -35,6 +35,11 @@ These four values give a complete, IDS-compliant feasibility model. Adding `"sta
 | `envelope.window_width` | – | `1.5` | 0.4–6.0 m | Window size |
 | `envelope.sill_height` | – | `0.9` | 0–2.0 m | Window position |
 | `envelope.wall_material` / `slab_material` | – | `Concrete` | name | Material layer sets |
+| `requirements.gfa_min/gfa_max` | – | none | m² | Customer target, checked at G1 (waivable) |
+| `requirements.max_height` | – | none | m | Customer target, checked at G1 (waivable) |
+| `requirements.wwr_min/wwr_max` | – | none | 0–1 | Customer target, checked against *achieved* WWR at G3 (waivable) |
+
+`requirements` are never read by the generator. They are the customer's acceptance criteria, so a design can miss them and the gate then forces a decision (see [05](05-quality-gates.md)).
 
 ## Derivation rules (everything else)
 

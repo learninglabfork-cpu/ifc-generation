@@ -72,6 +72,30 @@ class Envelope(BaseModel):
     slab_material: str = "Concrete"
 
 
+class Requirements(BaseModel):
+    """Customer acceptance targets. Checked automatically at the gate they belong to.
+
+    These are *the customer's* criteria, not design inputs: the generator never reads them,
+    so a model can be generated that misses a target, and the gate then forces a decision.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    gfa_min: Optional[float] = Field(default=None, gt=0, description="Minimum gross floor area, m²")
+    gfa_max: Optional[float] = Field(default=None, gt=0, description="Maximum gross floor area, m²")
+    max_height: Optional[float] = Field(default=None, gt=0, description="Maximum building height (planning limit), m")
+    wwr_min: Optional[float] = Field(default=None, ge=0, le=1)
+    wwr_max: Optional[float] = Field(default=None, ge=0, le=1)
+
+    @model_validator(mode="after")
+    def _ranges(self) -> "Requirements":
+        if self.gfa_min and self.gfa_max and self.gfa_min > self.gfa_max:
+            raise ValueError("requirements.gfa_min is greater than gfa_max")
+        if self.wwr_min is not None and self.wwr_max is not None and self.wwr_min > self.wwr_max:
+            raise ValueError("requirements.wwr_min is greater than wwr_max")
+        return self
+
+
 class DesignBrief(BaseModel):
     """The complete user input. Only ``project``, ``footprint`` and ``storeys`` are mandatory."""
 
@@ -87,6 +111,7 @@ class DesignBrief(BaseModel):
     )
     storeys: Storeys
     envelope: Envelope = Envelope()
+    requirements: Requirements = Requirements()
 
     @field_validator("footprint")
     @classmethod

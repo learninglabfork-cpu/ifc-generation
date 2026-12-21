@@ -112,9 +112,21 @@ def inner_outline(footprint: list[tuple[float, float]], t: float) -> list[tuple[
     return out
 
 
+@dataclass
+class DeliveryStatus:
+    """Written to IfcProject as ``ifcgen_Delivery`` so every file states its own maturity."""
+
+    status: str = "DRAFT"  # DRAFT | ISSUED
+    revision: str = ""
+    brief_hash: str = ""
+    gates_approved: str = ""
+    assumed_inputs: str = ""
+
+
 class _Builder:
-    def __init__(self, brief: DesignBrief):
+    def __init__(self, brief: DesignBrief, delivery: DeliveryStatus | None = None):
         self.brief = brief
+        self.delivery = delivery or DeliveryStatus()
         self.stage = brief.stage
         self.schema = IFC_SCHEMAS[brief.ifc_schema]
         self.f = ifcopenshell.api.project.create_file(version=self.schema)
@@ -200,6 +212,8 @@ class _Builder:
     def _header(self):
         self.f.header.file_description.description = (f"ViewDefinition [{MVD_BY_STAGE[self.stage]}]",)
         self.f.header.file_name.name = f"{self.brief.project.name}.ifc"
+        if self.delivery.status != "ISSUED":
+            self.f.header.file_description.description += ("Status [DRAFT - not for issue]",)
         self.f.header.file_name.organization = ("",)
         self.f.header.file_name.author = ("",)
         self.f.header.file_name.preprocessor_version = f"IfcOpenShell {ifcopenshell.version}"
@@ -215,6 +229,15 @@ class _Builder:
             ifcopenshell.api.unit.add_si_unit(f, unit_type="PLANEANGLEUNIT"),
         ]
         ifcopenshell.api.unit.assign_unit(f, units=units)
+        d = self.delivery
+        self.pset(self.project, "ifcgen_Delivery", {
+            "Stage": self.stage.value,
+            "Status": d.status,
+            "Revision": d.revision or "-",
+            "BriefHash": d.brief_hash or "-",
+            "GatesApproved": d.gates_approved or "-",
+            "AssumedInputs": d.assumed_inputs or "-",
+        })
         model = ifcopenshell.api.context.add_context(f, context_type="Model")
         self.body = ifcopenshell.api.context.add_context(
             f, context_type="Model", context_identifier="Body", target_view="MODEL_VIEW", parent=model
@@ -443,8 +466,8 @@ def _dms(value: float) -> tuple[int, int, int, int]:
     return (sign * deg, sign * minutes, sign * sec, sign * micro)
 
 
-def generate(brief: DesignBrief) -> tuple[ifcopenshell.file, GenerationReport]:
-    builder = _Builder(brief)
+def generate(brief: DesignBrief, delivery: DeliveryStatus | None = None) -> tuple[ifcopenshell.file, GenerationReport]:
+    builder = _Builder(brief, delivery)
     model = builder.build()
     return model, builder.report
 

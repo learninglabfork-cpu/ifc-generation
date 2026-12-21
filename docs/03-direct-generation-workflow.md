@@ -45,9 +45,14 @@
 * An **IDS** states *which information must exist* on which objects: entities, attributes, psets, quantities, materials and relationships. It is the project-specific contract and the thing the client actually checks.
 * buildingSMART is moving from MVD certification towards IDS-based requirements, especially for IFC4X3. This project therefore treats **IDS as the acceptance gate** and the MVD declaration as information for receiving software.
 
+## Customer decision points
+
+The pipeline above runs without people. The customer joins at four gates (G0 requirements, G1 massing, G2 envelope, G3 facade), where they approve, waive their own targets or request changes. A stage can only be *issued* once its gates are approved and still current. See [05 – Quality-gated delivery](05-quality-gates.md).
+
 ## Extending the generator (recipe)
 
 1. Decide the use case and which information it *needs*. Write that as IDS specs in `scripts/build_ids.py` first.
 2. Ask: can it be derived from the existing brief? If yes, add a rule. If no, add the **smallest** new brief field, with a default where a sensible one exists, and a validator.
 3. Add the generator method (geometry + containment + psets + qtos together).
 4. Add tests: a positive one (IDS passes) and a negative one (an earlier-stage or invalid model fails).
+5. Assign any new brief field to the gate whose decision it belongs to (`GATES` in `process.py`). If only the customer can know it, add it to `must_provide`. If the customer has a target for it, add a waivable requirement check.

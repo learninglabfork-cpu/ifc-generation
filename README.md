@@ -58,6 +58,24 @@ ifcgen schema > specs/design-brief.schema.json
 python scripts/build_ids.py
 ```
 
+Quality-gated delivery (customer decisions at G0–G3, see [docs/05](docs/05-quality-gates.md)):
+
+```bash
+ifcgen status examples/riverside_gated.json
+```
+
+```bash
+ifcgen review examples/riverside_gated.json
+```
+
+```bash
+ifcgen approve examples/riverside_gated.json --gate G0 --by "A. Client"
+```
+
+```bash
+ifcgen issue examples/riverside_gated.json --stage feasibility
+```
+
 `check` works on any IFC file, including exports from authoring tools. `schema` exports the brief's JSON Schema for front-ends. `build_ids.py` regenerates `specs/ids/*.ids` after you change the requirements.
 
 ## Project setup documents
@@ -66,6 +84,7 @@ python scripts/build_ids.py
 2. [Use cases by stage](docs/02-use-cases-by-stage.md): inputs, IFC content, LOIN and IDS per lifecycle stage
 3. [Direct generation workflow](docs/03-direct-generation-workflow.md): architecture, determinism and GUIDs, MVD vs IDS, how to extend
 4. [Minimum input data](docs/04-minimum-input-data.md): required fields, defaults, derivation rules, validation
+5. [Quality-gated delivery](docs/05-quality-gates.md): where the customer decides (G0–G3), data maturity, waivers, change control, issue
 
 ## Layout
 
@@ -73,7 +92,9 @@ python scripts/build_ids.py
 src/ifcgen/inputs.py      DesignBrief: minimum input + validation
 src/ifcgen/generator.py   brief → IFC (spatial structure, spaces, walls, slabs, openings, windows, types, materials, qtos)
 src/ifcgen/validate.py    IFC schema/EXPRESS validation + IDS check
-src/ifcgen/cli.py         ifcgen generate | check | schema
+src/ifcgen/process.py     gates G0–G3, data maturity, fingerprints, decision log, approval rules
+src/ifcgen/review.py      automatic checks per gate + customer review package
+src/ifcgen/cli.py         ifcgen generate | check | schema | status | review | approve | request-changes | issue
 scripts/build_ids.py      single source for the cumulative per-stage IDS
 specs/ids/                1-feasibility.ids, 2-concept.ids, 3-developed.ids (IDS 1.0)
 specs/design-brief.schema.json

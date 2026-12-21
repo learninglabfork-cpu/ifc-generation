@@ -115,6 +115,84 @@
       "title": "Project",
       "type": "object"
     },
+    "Requirements": {
+      "additionalProperties": false,
+      "description": "Customer acceptance targets. Checked automatically at the gate they belong to.\n\nThese are *the customer's* criteria, not design inputs: the generator never reads them,\nso a model can be generated that misses a target, and the gate then forces a decision.",
+      "properties": {
+        "gfa_min": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Minimum gross floor area, m\u00b2",
+          "title": "Gfa Min"
+        },
+        "gfa_max": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum gross floor area, m\u00b2",
+          "title": "Gfa Max"
+        },
+        "max_height": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum building height (planning limit), m",
+          "title": "Max Height"
+        },
+        "wwr_min": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wwr Min"
+        },
+        "wwr_max": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wwr Max"
+        }
+      },
+      "title": "Requirements",
+      "type": "object"
+    },
     "Stage": {
       "description": "Lifecycle stages supported by the generator (cumulative).",
       "enum": [
@@ -209,6 +287,16 @@
         "sill_height": 0.9,
         "wall_material": "Concrete",
         "slab_material": "Concrete"
+      }
+    },
+    "requirements": {
+      "$ref": "#/$defs/Requirements",
+      "default": {
+        "gfa_min": null,
+        "gfa_max": null,
+        "max_height": null,
+        "wwr_min": null,
+        "wwr_max": null
       }
     }
   },
