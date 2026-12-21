@@ -6,3 +6,4 @@ out/
 !examples/output/*.ifc
 # decision logs created by trying the examples (commit them in real projects)
 examples/*.decisions.json
+data/

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brief to IFC: delivery portal</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="importmap">
+    { "imports": { "three": "/static/vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 19h6v-5h6V9h6V4h8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+      <span>Brief to IFC</span>
+    </a>
+    <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+    <label class="acting">
+      <span>Acting as</span>
+      <select id="acting-as" aria-label="Acting as"></select>
+    </label>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

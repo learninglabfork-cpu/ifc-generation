@@ -321,7 +321,7 @@ def approve(brief: DesignBrief, log: DecisionLog, gate_id: str, by: str, checks:
         if status.gate(g.id).state != "approved":
             raise PermissionError(f"{g.id} ({g.title}) must be approved and current before {gate_id}")
     gate_checks = [c for c in checks if c.gate == gate_id]
-    bad_waivers = [w for w in waivers if not any(c.id == w and c.waivable for c in gate_checks)]
+    bad_waivers = [w for w in waivers if not any(c.id == w and c.waivable and not c.passed for c in gate_checks)]
     if bad_waivers:
         raise PermissionError(f"cannot waive {bad_waivers}: only failing customer-requirement checks of {gate_id} are waivable")
     if waivers and not comment:

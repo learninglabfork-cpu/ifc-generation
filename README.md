@@ -78,6 +78,26 @@ ifcgen issue examples/riverside_gated.json --stage feasibility
 
 `check` works on any IFC file, including exports from authoring tools. `schema` exports the brief's JSON Schema for front-ends. `build_ids.py` regenerates `specs/ids/*.ids` after you change the requirements.
 
+## Delivery portal
+
+A web interface for the whole lifecycle. The customer enters requirements, the design team enters parameters, and the approver reviews the results and the draft IFC model in 3D before deciding. Roles, permissions, decisions and every refused attempt are recorded in a database.
+
+```bash
+pip install -e ".[web]"
+```
+
+```bash
+ifcgen-seed --data data --reset
+```
+
+```bash
+ifcgen-portal --data data
+```
+
+Open http://127.0.0.1:8000 and pick a person under **Acting as**. The sample data includes four projects at different stages. See [docs/06](docs/06-delivery-portal.md).
+
+![Gate review in the portal](docs/img/portal-review.png)
+
 ## Project setup documents
 
 1. [Strategy and feasibility](docs/01-strategy-and-feasibility.md): why direct generation, where it fits, risks, decision gates
@@ -85,6 +105,7 @@ ifcgen issue examples/riverside_gated.json --stage feasibility
 3. [Direct generation workflow](docs/03-direct-generation-workflow.md): architecture, determinism and GUIDs, MVD vs IDS, how to extend
 4. [Minimum input data](docs/04-minimum-input-data.md): required fields, defaults, derivation rules, validation
 5. [Quality-gated delivery](docs/05-quality-gates.md): where the customer decides (G0–G3), data maturity, waivers, change control, issue
+6. [Delivery portal](docs/06-delivery-portal.md): the web interface, roles and permissions, database, sample data, API
 
 ## Layout
 
@@ -94,6 +115,7 @@ src/ifcgen/generator.py   brief → IFC (spatial structure, spaces, walls, slabs
 src/ifcgen/validate.py    IFC schema/EXPRESS validation + IDS check
 src/ifcgen/process.py     gates G0–G3, data maturity, fingerprints, decision log, approval rules
 src/ifcgen/review.py      automatic checks per gate + customer review package
+src/ifcgen/web/           delivery portal: db.py (SQLite schema), service.py (rules), app.py (API), mesh.py, seed.py, static/ (UI)
 src/ifcgen/cli.py         ifcgen generate | check | schema | status | review | approve | request-changes | issue
 scripts/build_ids.py      single source for the cumulative per-stage IDS
 specs/ids/                1-feasibility.ids, 2-concept.ids, 3-developed.ids (IDS 1.0)

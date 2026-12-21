@@ -19,13 +19,19 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+web = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest>=8", "httpx"]
 
 [project.scripts]
 ifcgen = "ifcgen.cli:main"
+ifcgen-portal = "ifcgen.web.app:main"
+ifcgen-seed = "ifcgen.web.seed:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"ifcgen.web" = ["static/*", "static/vendor/*", "static/fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
